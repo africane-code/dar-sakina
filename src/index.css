@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Soft Moroccan Futuristic Luxury Palette */
+  --color-ivory: #faf7f2;
+  --color-mist: #f4efe7;
+  --color-sand: #eee6d9;
+  --color-stone-line: #e2d9cb;
+  --color-sage: #6d7d69;
+  --color-sage-deep: #566653;
+  --color-sage-mist: #e8ede5;
+  --color-champagne: #c4b087;
+  --color-champagne-soft: #dfd3b9;
+  --color-terracotta: #b06f56;
+  --color-terracotta-deep: #965b44;
+  --color-ink: #302b25;
+  --color-ink-muted: #5f574e;
+  --color-ink-soft: #7b7267;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 2px;
+  }
+}
+
+/* Whisper-soft zellige geometric texture (subtle & sunlit) */
+.zellige-soft {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%23c4b087' stroke-width='0.5' stroke-opacity='0.18'%3E%3Cpath d='M38 6 L70 38 L38 70 L6 38 Z'/%3E%3Crect x='22' y='22' width='32' height='32'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 76px 76px;
+}
+
+/* Smooth, quiet architectural entrance animations */
+@keyframes heroSettle {
+  from {
+    transform: scale(1.04);
+    opacity: 0.92;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes softRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ruleGrow {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-hero-settle {
+  animation: heroSettle 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-rise-1 {
+  animation: softRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.animate-hero-rise-2 {
+  animation: softRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.animate-hero-rise-3 {
+  animation: softRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+.animate-hero-rise-4 {
+  animation: softRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+}
+
+.animate-rule-grow {
+  transform-origin: left center;
+  animation: ruleGrow 1s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+/* Scroll reveal (compositor-only) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Refined contemporary Moroccan arch framing */
+.arch-card-media {
+  border-top-left-radius: 50% 38%;
+  border-top-right-radius: 50% 38%;
+}
+
+/* Soft champagne underline hover */
+.champagne-link {
+  position: relative;
+}
+
+.champagne-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-champagne);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.champagne-link:hover::after,
+.champagne-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
